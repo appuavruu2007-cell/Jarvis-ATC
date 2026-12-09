@@ -1,0 +1,4 @@
+# Opcional: Whisper en GPU NVIDIA (mucho más rápido). install.sh lo instala si detecta nvidia-smi.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+nvidia-cuda-nvrtc-cu12

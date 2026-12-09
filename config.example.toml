@@ -1,0 +1,68 @@
+# Configuración de Jarvis - ATC. Cópiala a ~/.config/jarvis-atc/config.toml (install.sh lo hace).
+# Solo escribe lo que quieras cambiar: lo demás usa los valores por defecto de config.py.
+
+[asistente]
+nombre = "Jarvis"                       # cómo se muestra en pantalla
+alias = ["yarvis", "harvis", "jarbis"]  # cómo puede escribirlo el reconocimiento de voz
+tratamiento = "señor"                   # cómo te llama: "señor", "señora", "jefe", tu nombre…
+saludo = "Sistemas en línea | señor."   # "|" = pausa corta
+
+[usuario]
+nombre = ""                             # tu nombre
+instrucciones_extra = """
+"""                                     # reglas tuyas para el cerebro (p. ej. carpetas que nunca debe borrar)
+
+[activacion]
+# "vosk": cualquier frase con palabras del modelo de Vosk en español ("activar jarvis", "despierta jarvis"…).
+# "openwakeword": modelo entrenado, más preciso con música y ruido. Incluido: "hey_jarvis" (frase "Hey Jarvis").
+motor = "vosk"
+frase = "activar jarvis"
+variantes_nombre = ["yar vis", "yar bis", "ya vis", "ya bis", "jar vis", "jar bis"]  # cómo "oye" Vosk el nombre
+modelo_oww = "hey_jarvis"               # o la ruta a tu propio modelo .onnx
+umbral_oww = 0.5
+sonido = true                           # pitido al activarse con openWakeWord
+
+[comandos]
+cerrar = ["cerrar jarvis", "cierra jarvis"]
+detener = ["detente jarvis", "alto jarvis", "para jarvis", "basta jarvis", "cancela jarvis"]
+
+[cerebro]
+backend = "auto"     # auto (el primero instalado) | codex | claude | hermes | agy | openclaw
+delegar = true       # el modelo rápido atiende la voz y pasa lo complejo al avanzado
+
+[cerebro.codex]
+rapido = "gpt-6-luna:low"      # modelo:esfuerzo
+avanzado = "gpt-6.2-astra:high"
+
+[cerebro.claude]
+rapido = "haiku"
+avanzado = "opus"
+
+[cerebro.hermes]
+rapido = ""          # vacío = modelo por defecto del agente
+avanzado = ""
+
+[cerebro.agy]
+rapido = ""
+avanzado = ""
+
+[cerebro.openclaw]   # o cualquier agente por línea de comandos: {prompt}, {session}, {model}
+comando = ["openclaw", "agent", "--message", "{prompt}", "--session-id", "{session}", "--json"]
+
+[voz]
+motor = "edge"                  # edge (voces neuronales, en línea) | piper (local)
+edge_voz = "es-MX-JorgeNeural"  # lista: edge-tts --list-voices
+edge_velocidad = "+15%"
+
+[oido]
+whisper_modelo = "mobiuslabsgmbh/faster-whisper-large-v3-turbo"   # en CPU usa "small" o "base"
+dispositivo = "auto"            # auto | cuda | cpu
+silencio_fin = 1.0
+
+[musica]
+volumen = 0.6
+bajar_a = 0.12                  # volumen de la música mientras Jarvis te escucha o habla
+
+[ventana]
+ancho = 330
+alto = 400

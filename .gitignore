@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+voces/
+vosk-model
+vosk-model-*/
+jarvis.log
+run.out
+.reiniciar
+animaciones/jarvis_*.mp4
+animaciones/cache/
+config.toml
