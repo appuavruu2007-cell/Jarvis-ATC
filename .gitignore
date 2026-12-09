@@ -6,6 +6,5 @@ vosk-model-*/
 jarvis.log
 run.out
 .reiniciar
-animaciones/jarvis_*.mp4
 animaciones/cache/
 config.toml

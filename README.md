@@ -86,6 +86,9 @@ micrófono ─ pw-record ─┬─ Vosk / openWakeWord ── activación, "dete
 ```
 Detalles para desarrolladores (y para el propio Jarvis) en [`SOBRE_MI.md`](SOBRE_MI.md).
 
+## Animaciones
+El reactor usa seis videos, uno por estado (encendido, espera, escuchando, procesando, trabajando, hablando): los originales en 4K (2160×2160, 30 fps) están en [`animaciones/`](animaciones) y unas versiones ligeras de 380 px en [`animaciones/videos/`](animaciones/videos). `install.sh` los convierte en cuadros listos para la ventana (`animaciones/preparar.py`). Puedes reemplazarlos por los tuyos con los mismos nombres.
+
 ## Créditos
 Creado por **Javier LZ**. Construido sobre [Vosk](https://alphacephei.com/vosk/), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [openWakeWord](https://github.com/dscripka/openWakeWord), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (WeSpeaker), [edge-tts](https://github.com/rany2/edge-tts), [Piper](https://github.com/rhasspy/piper), [pygame-ce](https://github.com/pygame-community/pygame-ce) y [yt-dlp](https://github.com/yt-dlp/yt-dlp). Ideas tomadas de [linux-voice-assistant](https://github.com/OHF-Voice/linux-voice-assistant), [GLaDOS](https://github.com/dnhkng/GLaDOS) y [pipecat](https://github.com/pipecat-ai/pipecat).
 
